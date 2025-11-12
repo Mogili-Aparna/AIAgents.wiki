@@ -114,6 +114,6 @@ That’s ReAct.
 - Both are the **foundation of AI agents** (what your Kaggle white paper builds upon)
 
 
-### FWhite paper reads : 
+### White paper reads : 
 * [ReAct](https://arxiv.org/pdf/2210.03629)
 * [CoT](https://arxiv.org/pdf/2201.11903)
