@@ -162,3 +162,96 @@
 - Developers are evolving into **architects of autonomous systems**, guiding collaborative, adaptable AI partners.  
 - The future is **production-grade, collaborative, and agentic AI**.
 
+## 🧩 AI Agent Architecture — As Explained in the Google × Kaggle Podcast
+
+```
+                             ┌──────────────────────────┐
+                             │        Mission           │
+                             │   (User goal / request)  │
+                             └───────────┬──────────────┘
+                                         │
+                                         ▼
+                             ┌──────────────────────────┐
+                             │        MODEL             │
+                             │   "The Brain" (LLM)      │
+                             │ - Thinks / reasons        │
+                             │ - Manages context         │
+                             │ - Decides which tool to use│
+                             └───────────┬──────────────┘
+                                         │
+                     ┌───────────────────┼────────────────────┐
+                     ▼                                       ▼
+        ┌────────────────────────┐             ┌────────────────────────┐
+        │       MEMORY            │             │         TOOLS           │
+        │  "The Memory Store"     │             │  "The Hands / Actions"  │
+        │ - Short-term (current)  │             │ - APIs / DB / RAG       │
+        │ - Long-term (past runs) │             │ - Function calling      │
+        │ - Vector store / RAG    │             │ - External actions      │
+        └───────────┬─────────────┘             └───────────┬─────────────┘
+                     │                                       │
+                     └──────────────────┬────────────────────┘
+                                        ▼
+                            ┌──────────────────────────┐
+                            │    ORCHESTRATION LAYER   │
+                            │ "The Conductor"          │
+                            │ - Controls think–act–observe loop │
+                            │ - Plans + manages state  │
+                            │ - Defines persona + rules│
+                            │ - Handles memory + tools │
+                            └───────────┬──────────────┘
+                                        │
+                           ┌────────────┴─────────────┐
+                           ▼                          ▼
+        ┌────────────────────────┐      ┌────────────────────────┐
+        │    EVALUATION & OPS    │      │  SECURITY & GOVERNANCE │
+        │ - Testing (AI-as-judge)│      │ - Guardrails / policies│
+        │ - OpenTelemetry traces │      │ - Agent identity (auth)│
+        │ - Golden datasets      │      │ - Least privilege model│
+        │ - User feedback loops  │      │ - Control plane / logs │
+        └───────────┬────────────┘      └───────────┬────────────┘
+                    │                              │
+                    └──────────────┬───────────────┘
+                                   ▼
+                        ┌──────────────────────────┐
+                        │  LEARNING & EVOLUTION    │
+                        │ - Uses logs + feedback   │
+                        │ - Refines prompts, tools │
+                        │ - Agent Gym simulation   │
+                        │ - Continuous adaptation  │
+                        └───────────┬──────────────┘
+                                    │
+                                    ▼
+                       ┌──────────────────────────┐
+                       │     OUTPUT / ACTION      │
+                       │ - Executes decisions     │
+                       │ - Updates environment    │
+                       │ - Completes user mission │
+                       └──────────────────────────┘
+```
+
+---
+
+### 🧠 Loop Summary 
+**THINK → ACT → OBSERVE → THINK → (repeat)**  
+The orchestration layer governs this loop by:
+- Passing goals to the model,  
+- Calling tools,  
+- Collecting results,  
+- Updating memory, and  
+- Triggering the next reasoning step.
+
+---
+
+### 🔐 Governance Flow
+Each agent:
+- Has a **digital identity** with defined permissions.  
+- Communicates through a **central control plane**, enforcing policy and logging every interaction.  
+- Is monitored using **OpenTelemetry** and evaluated using **LLMs-as-judges**.
+
+---
+
+### 🔄 Continuous Improvement
+- Failures from logs or user reports are turned into **new golden test cases**.  
+- The system learns iteratively — improving context, tools, and prompts through feedback and simulation (Agent Gym).
+
+---
